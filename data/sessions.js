@@ -28,4 +28,12 @@
 //  The Weekly Drop-In is set in config.js, not here.
 // ─────────────────────────────────────────────
 window.KD_SAMPLE_SESSIONS = [
+  {
+    date: "2026-12-21", time: "00:59", duration: 15,
+    host: "Hridoy", photo: "",
+    tagline: "Community and Networking Manager",
+    topic: "Test session (notification check)",
+    details: "Temporary test to check new-session alerts and 15-minute reminders. Will be removed shortly.",
+    link: "", status: "scheduled"
+  }
 ];
