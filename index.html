@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Knowledge Drop — Session Schedule</title>
+  <meta name="description" content="Upcoming seminars and meetings from the community — who's hosting, what's covered, and when.">
+  <meta name="theme-color" content="#07060b">
+
+  <!-- Installable app (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Knowledge Drop">
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/space-grotesk@5/index.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./">
+      <img src="icons/icon.svg" alt="" width="36" height="36">
+      <span class="brand-name">Knowledge Drop</span>
+    </a>
+    <button id="installBtn" class="btn btn-ghost" hidden>Install app</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Session schedule</p>
+      <h1 id="tagline">Every session, a new <span class="grad-text">drop of knowledge.</span></h1>
+      <p class="hero-sub">Upcoming seminars and meetings from the community — who's hosting, what's covered, and when. Times are shown in your local time.</p>
+    </section>
+
+    <section id="nextDrop" class="next-drop" aria-live="polite"></section>
+
+    <section class="schedule">
+      <aside class="calendar card">
+        <div class="cal-head">
+          <button class="icon-btn" id="prevMonth" aria-label="Previous month">‹</button>
+          <h2 id="monthLabel"></h2>
+          <button class="icon-btn" id="nextMonth" aria-label="Next month">›</button>
+        </div>
+        <div class="cal-weekdays" id="weekdays"></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span><i class="dot"></i> Session</span>
+          <span><i class="dot dot-cancel"></i> Cancelled</span>
+          <span><b class="weekly-sample">W</b> Weekly Drop-In</span>
+        </div>
+      </aside>
+
+      <div class="list-wrap">
+        <div class="list-head">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="upcoming" role="tab" aria-selected="true">Upcoming</button>
+            <button class="tab" data-tab="past" role="tab" aria-selected="false">Past</button>
+          </div>
+          <button id="dayFilter" class="chip" hidden></button>
+        </div>
+        <div id="sessionList" class="session-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>All times are shown in <strong id="tzLabel">your local time</strong>.</p>
+    <p id="discordLine" hidden><a id="discordLink" href="#" target="_blank" rel="noopener">Join us on Discord →</a></p>
+  </footer>
+
+  <!-- iPhone install help -->
+  <div id="iosHelp" class="modal" hidden>
+    <div class="modal-card card">
+      <h3>Add Knowledge Drop to your Home Screen</h3>
+      <ol>
+        <li>Tap the <strong>Share</strong> button in Safari.</li>
+        <li>Choose <strong>Add to Home Screen</strong>.</li>
+        <li>Open it from the new icon to get session notifications.</li>
+      </ol>
+      <button class="btn" id="iosClose">Got it</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data/sessions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
