@@ -1,0 +1,41 @@
+name: Notifications
+
+on:
+  # A session was added, changed or cancelled
+  push:
+    branches: [main]
+    paths: ["data/sessions.js", "config.js"]
+  # Check for sessions starting in ~15 minutes
+  schedule:
+    - cron: "*/5 * * * *"
+  # Manual run / test from the Actions tab
+  workflow_dispatch:
+    inputs:
+      test_message:
+        description: "Send a test notification with this text (leave empty for a normal run)"
+        required: false
+        default: ""
+
+concurrency:
+  group: notifications
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Firebase Admin
+        run: npm install --no-save --no-package-lock --no-audit --no-fund firebase-admin@12
+      - name: Send notifications
+        run: node scripts/send-notifications.js
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          TEST_MESSAGE: ${{ github.event.inputs.test_message }}
