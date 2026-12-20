@@ -34,6 +34,21 @@ Set `status: "cancelled"` to keep a session visible but crossed out.
 
 **Later (Google Sheet):** import `sheet-template.csv` into Google Sheets, then choose File → Share → Publish to web → CSV, and paste that link into `sheetCsvUrl` in `config.js`. After that, adding a row to the Sheet updates the site.
 
+## Notifications
+
+Members tap **🔔 Get notified** on the site. A GitHub automation (`.github/workflows/notifications.yml` → `scripts/send-notifications.js`) then sends:
+
+- 💧 **New session**: when a session is added to `data/sessions.js`
+- ❌ **Cancelled**: when a session's `status` becomes `"cancelled"`
+- 🔴 **Reminder**: about 15 minutes before each session and each Weekly Drop-In (checked every 5 minutes; GitHub can run a few minutes late)
+
+Times in notifications are shown in each member's own time zone. Nothing is sent twice.
+
+- **Send a test:** GitHub → Actions → Notifications → Run workflow → type a message.
+- **Private key:** lives only in GitHub → Settings → Secrets → `FIREBASE_SERVICE_ACCOUNT`. Never put it in this folder.
+- **Firebase project:** `knowledge-drop-f0829` (Google account mohammadhridoy.info@gmail.com). Security rules are in `firestore.rules`.
+- GitHub pauses timed automations after 60 days with no changes to the repo; adding a session restarts them.
+
 ## After you change files
 
 Bump `VERSION` in `sw.js` (e.g. `kd-v1` → `kd-v2`) so installed copies pick up the update.

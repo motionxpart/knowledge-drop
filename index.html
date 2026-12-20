@@ -29,7 +29,10 @@
       <img src="icons/icon.svg" alt="" width="36" height="36">
       <span class="brand-name">Knowledge Drop</span>
     </a>
-    <button id="installBtn" class="btn btn-ghost" hidden>Install app</button>
+    <div class="top-actions">
+      <button id="notifyBtn" class="btn btn-ghost" hidden>🔔 Get notified</button>
+      <button id="installBtn" class="btn btn-ghost" hidden>Install app</button>
+    </div>
   </header>
 
   <main>
@@ -82,7 +85,7 @@
       <ol>
         <li>Tap the <strong>Share</strong> button in Safari.</li>
         <li>Choose <strong>Add to Home Screen</strong>.</li>
-        <li>Open it from the new icon to get session notifications.</li>
+        <li>Open it from the new icon and tap <strong>🔔 Get notified</strong> to get session notifications (iOS 16.4 or newer).</li>
       </ol>
       <button class="btn" id="iosClose">Got it</button>
     </div>
@@ -91,5 +94,12 @@
   <script src="config.js"></script>
   <script src="data/sessions.js"></script>
   <script src="app.js"></script>
+
+  <!-- Push notifications -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="notify.js"></script>
 </body>
 </html>

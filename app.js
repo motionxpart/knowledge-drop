@@ -76,6 +76,7 @@
     if (isNaN(start)) return null;
     const duration = parseInt(raw.duration, 10) || 60;
     return {
+      key: `${date}-${time.replace(":", "")}`,
       start,
       end: new Date(start.getTime() + duration * 60000),
       duration,
@@ -279,7 +280,7 @@
     const longDetails = s.details.length > 140;
     const upcoming = s.end > now && !s.cancelled;
     return `
-      <article class="session card${s.cancelled ? " cancelled" : ""}">
+      <article class="session card${s.cancelled ? " cancelled" : ""}" id="s-${esc(s.key)}">
         <div class="date-badge">
           <div class="db-month">${esc(fmtMonShort.format(s.start))}</div>
           <div class="db-day">${s.start.getDate()}</div>
@@ -317,7 +318,7 @@
     const everyDay = fmt({ weekday: "long" }).format(occ.start);
     const live = occ.start <= Date.now() && occ.end > Date.now();
     return `
-      <article class="session card weekly-card">
+      <article class="session card weekly-card"${pinned ? ' id="weekly"' : ""}>
         <div class="date-badge weekly-badge">
           <div class="db-month">Every</div>
           <div class="db-day">${esc(fmtWdShort.format(occ.start))}</div>
@@ -459,6 +460,23 @@
     const next = state.sessions.find((s) => s.end > Date.now());
     if (next) state.viewMonth = new Date(next.start.getFullYear(), next.start.getMonth(), 1);
     render();
+
+    // Opened from a notification link (…#s-2026-12-27-2000): jump to that session.
+    const focusHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!id) return;
+      if (state.sessions.some((s) => "s-" + s.key === id && s.end <= Date.now())) {
+        document.querySelector('.tab[data-tab="past"]').click();
+      }
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("flash");
+        setTimeout(() => el.classList.remove("flash"), 2400);
+      }
+    };
+    focusHash();
+    window.addEventListener("hashchange", focusHash);
   }
 
   init();
