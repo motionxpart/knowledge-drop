@@ -1,6 +1,6 @@
 /* Knowledge Drop service worker — installable app, offline mode, and push notifications.
    Bump VERSION whenever you change files, so phones pick up the new version. */
-const VERSION = "kd-v4";
+const VERSION = "kd-v5";
 const SHELL = [
   "./", "index.html", "styles.css", "app.js", "notify.js", "config.js", "firebase-config.js",
   "data/sessions.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"
@@ -54,11 +54,12 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-// Network first (fresh sessions), cache as offline fallback. Only our own files.
+// Network first, always checking the server for a newer copy (so new sessions and
+// changes show up right away). Cached copy is only the offline fallback. Our own files only.
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: "no-cache" })
       .then((res) => {
         if (res.ok) {
           const copy = res.clone();
@@ -66,6 +67,6 @@ self.addEventListener("fetch", (e) => {
         }
         return res;
       })
-      .catch(() => caches.match(e.request))
+      .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });
