@@ -14,7 +14,12 @@ window.KD_CONFIG = {
   // Leave it empty ("") to use the sample sessions in data/sessions.js.
   sheetCsvUrl: "",
 
-  // Optional: a Discord invite or channel link shown in the footer.
+  // ── Where sessions happen ──
+  // Shown on every session card, the Weekly Drop-In and in reminder notifications.
+  venueChannel: "Productivity General",
+  venueServer: "Dropouts Discord",
+  // Link to the channel (or a Discord invite). Used for every "Join" button and
+  // the footer, unless a session has its own link. Leave "" to hide Join buttons.
   discordLink: "",
 
   // ── Fixed weekly meetings ──

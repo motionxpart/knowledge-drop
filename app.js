@@ -18,6 +18,7 @@
   };
 
   // ── Helpers ──────────────────────────────────────────
+  const VENUE = [CFG.venueChannel, CFG.venueServer].filter(Boolean).join(" · ");
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -85,7 +86,7 @@
       tagline: raw.tagline || "",
       topic: raw.topic || "Untitled session",
       details: raw.details || "",
-      link: safeUrl(raw.link),
+      link: safeUrl(raw.link) || safeUrl(CFG.discordLink),
       cancelled: String(raw.status || "").toLowerCase().startsWith("cancel")
     };
   }
@@ -135,7 +136,7 @@
         host: w.host || "Community",
         tagline: w.tagline || "",
         details: w.details || "",
-        link: safeUrl(w.link),
+        link: safeUrl(w.link) || safeUrl(CFG.discordLink),
         photo: "",
         duration,
         occurrences
@@ -211,7 +212,7 @@
         <div>
           <div class="next-label"><span class="pulse"></span>Next drop</div>
           <h2 class="next-topic">${esc(next.topic)}</h2>
-          <div class="next-meta">with <strong>${esc(next.host)}</strong> · ${esc(fmtLong.format(next.start))}, ${esc(fmtTime.format(next.start))}</div>
+          <div class="next-meta">with <strong>${esc(next.host)}</strong> · ${esc(fmtLong.format(next.start))}, ${esc(fmtTime.format(next.start))}${VENUE ? ` · 📍 ${esc(VENUE)}` : ""}</div>
         </div>
         <div class="countdown" id="countdown"></div>
       </div>`;
@@ -301,6 +302,7 @@
             <div class="s-time">
               <span>🕒 <strong>${esc(fmtTime.format(s.start))}</strong> – ${esc(fmtTime.format(s.end))}</span>
               <span>⏱ ${s.duration} min</span>
+              ${VENUE ? `<span>📍 ${esc(VENUE)}</span>` : ""}
             </div>
             ${upcoming ? `<div class="s-actions">
               ${s.link ? `<a class="btn btn-sm" href="${esc(s.link)}" target="_blank" rel="noopener">Join</a>` : ""}
@@ -333,6 +335,7 @@
             <div class="s-time">
               <span>${pinned ? "Next:" : "📅"} <strong>${esc(fmtLong.format(occ.start))}</strong></span>
               <span>⏱ ${m.duration} min</span>
+              ${VENUE ? `<span>📍 ${esc(VENUE)}</span>` : ""}
             </div>
             <div class="s-actions">
               ${m.link ? `<a class="btn btn-sm" href="${esc(m.link)}" target="_blank" rel="noopener">Join</a>` : ""}
