@@ -191,6 +191,7 @@
 
   // ── Rendering ────────────────────────────────────────
   function avatar(s, cls = "") {
+    if (s.weekly) return `<div class="avatar ${cls}"><img src="icons/icon.svg" alt=""></div>`;
     const inner = s.photo
       ? `<img src="${esc(s.photo)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(initials(s.host))}'))">`
       : esc(initials(s.host));
@@ -201,7 +202,14 @@
     const box = $("#nextDrop");
     clearInterval(state.countdownTimer);
     const now = Date.now();
-    const next = state.sessions.find((s) => !s.cancelled && s.end > now);
+    // Earliest upcoming item: a session, or the next Weekly Drop-In
+    const candidates = state.sessions.filter((s) => !s.cancelled && s.end > now);
+    state.weekly.forEach((m) => {
+      const o = nextOccurrence(m);
+      if (o) candidates.push({ ...m, start: o.start, end: o.end, host: m.host, weekly: true });
+    });
+    candidates.sort((a, b) => a.start - b.start);
+    const next = candidates[0];
     if (!next) {
       box.innerHTML = `<div class="card empty-state"><h3>No sessions scheduled yet</h3><p>The next drop will show up here as soon as it's announced.</p></div>`;
       return;
@@ -210,9 +218,9 @@
       <div class="next-card">
         ${avatar(next, "avatar-lg")}
         <div>
-          <div class="next-label"><span class="pulse"></span>Next drop</div>
+          <div class="next-label"><span class="pulse"></span>${next.weekly ? "Next drop · weekly" : "Next drop"}</div>
           <h2 class="next-topic">${esc(next.topic)}</h2>
-          <div class="next-meta">with <strong>${esc(next.host)}</strong> · ${esc(fmtLong.format(next.start))}, ${esc(fmtTime.format(next.start))}${VENUE ? ` · 📍 ${esc(VENUE)}` : ""}</div>
+          <div class="next-meta">${next.weekly ? esc(next.tagline || "Open to everyone") : `with <strong>${esc(next.host)}</strong>`} · ${esc(fmtLong.format(next.start))}, ${esc(fmtTime.format(next.start))}${VENUE ? ` · 📍 ${esc(VENUE)}` : ""}</div>
         </div>
         <div class="countdown" id="countdown"></div>
       </div>`;

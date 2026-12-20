@@ -1,6 +1,6 @@
 /* Knowledge Drop service worker — installable app, offline mode, and push notifications.
    Bump VERSION whenever you change files, so phones pick up the new version. */
-const VERSION = "kd-v5";
+const VERSION = "kd-v6";
 const SHELL = [
   "./", "index.html", "styles.css", "app.js", "notify.js", "config.js", "firebase-config.js",
   "data/sessions.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"
