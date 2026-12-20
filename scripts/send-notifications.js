@@ -141,6 +141,7 @@ async function sendToAll(build) {
   const now = new Date();
   const { cfg, raw } = loadSite();
   const offset = cfg.sourceTimezoneOffset || "+06:00";
+  const where = cfg.venueChannel ? ` in ${cfg.venueChannel}${cfg.venueServer ? " (" + cfg.venueServer + ")" : ""}` : "";
   const sessions = sessionsFrom(raw, offset);
 
   // Manual test from the Actions tab
@@ -169,7 +170,7 @@ async function sendToAll(build) {
       console.log("New session:", s.topic);
       await sendToAll((tz) => ({
         title: "💧 New Knowledge Drop",
-        body: `${s.topic}${s.host ? " with " + s.host : ""} · ${whenText(s.start, tz)}`,
+        body: `${s.topic}${s.host ? " with " + s.host : ""} · ${whenText(s.start, tz)}${where}`,
         url, tag: `new-${s.id}`, ttl: 86400
       }));
     }
@@ -199,7 +200,7 @@ async function sendToAll(build) {
       const m = minsLeft(s.start);
       await sendToAll((tz) => ({
         title: `🔴 Starting in ${m} minute${m === 1 ? "" : "s"}`,
-        body: `${s.topic}${s.host ? " with " + s.host : ""} at ${timeText(s.start, tz)}. Tap to see details.`,
+        body: `${s.topic}${s.host ? " with " + s.host : ""} at ${timeText(s.start, tz)}${where}. Tap to see details.`,
         url: `${SITE_URL}#${s.anchor}`, tag: `remind-${s.id}`, ttl: 900
       }));
     }
@@ -211,7 +212,7 @@ async function sendToAll(build) {
       const m = minsLeft(o.start);
       await sendToAll((tz) => ({
         title: `🔴 ${o.title} in ${m} minute${m === 1 ? "" : "s"}`,
-        body: `Casual chat, problem-solving and knowledge sharing at ${timeText(o.start, tz)}. Come hang out!`,
+        body: `Casual chat, problem-solving and knowledge sharing at ${timeText(o.start, tz)}${where}. Come hang out!`,
         url: `${SITE_URL}#weekly`, tag: `remind-${o.id}`, ttl: 900
       }));
     }
