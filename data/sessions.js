@@ -28,4 +28,12 @@
 //  The Weekly Drop-In is set in config.js, not here.
 // ─────────────────────────────────────────────
 window.KD_SAMPLE_SESSIONS = [
+  {
+    date: "2027-01-02", time: "22:00", duration: 45,
+    host: "Mohammad Hridoy", photo: "images/hosts/mohammad-hridoy.jpg",
+    tagline: "Video Editor and Motion Graphics Designer",
+    topic: "Planning meeting: upcoming sessions & the Weekly Drop-In",
+    details: "Help shape what comes next. We'll go over the plan for upcoming sessions and decide together which day of the week works best for the Weekly Drop-In. Bring your ideas: every member's input counts.",
+    link: "", status: "scheduled"
+  }
 ];
