@@ -23,6 +23,8 @@
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "");
+  // Photos: a full https link, or a file in this site's images/ folder
+  const safePhoto = (u) => { const v = String(u || "").trim(); return /^images\/[\w\-./]+$/.test(v) && !v.includes("..") ? v : safeUrl(v); };
 
   const pad = (n) => String(n).padStart(2, "0");
   const localKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -82,7 +84,7 @@
       end: new Date(start.getTime() + duration * 60000),
       duration,
       host: raw.host || "TBA",
-      photo: safeUrl(raw.photo),
+      photo: safePhoto(raw.photo),
       tagline: raw.tagline || "",
       topic: raw.topic || "Untitled session",
       details: raw.details || "",
@@ -465,6 +467,8 @@
     setupInstall();
     state.weekly = buildWeekly();
     indexWeekly();
+    const legend = document.querySelector(".weekly-sample");
+    if (legend) legend.parentElement.hidden = !state.weekly.length;
     state.sessions = await loadSessions();
 
     // Open the calendar on the month of the next session

@@ -28,18 +28,22 @@ window.KD_CONFIG = {
   //   time       "HH:MM" 24-hour, in sourceTimezoneOffset
   //   startDate  first week it runs ("YYYY-MM-DD")
   //   skip       dates with no meeting, e.g. ["2027-01-06"]
-  weeklyMeetings: [
-    {
-      title: "Weekly Drop-In",
-      day: "Wednesday",
-      time: "22:00",
-      duration: 60,
-      startDate: "2026-12-23",
-      host: "The whole community",
-      tagline: "Open to everyone · no sign-up needed",
-      details: "Our fixed weekly hangout: casual conversation, help with problems you're stuck on, and knowledge sharing. Drop in for five minutes or stay the whole hour.",
-      link: "",
-      skip: []
-    }
-  ]
+  // PAUSED (Dec 2026): the Weekly Drop-In is on hold until members pick a new day
+  // at the 2 Jan 2027 planning meeting. To turn it back on, delete the line
+  // "weeklyMeetings: []" and remove the "// " in front of the block under it.
+  weeklyMeetings: []
+  // weeklyMeetings: [
+  //   {
+  //     title: "Weekly Drop-In",
+  //     day: "Wednesday",
+  //     time: "22:00",
+  //     duration: 60,
+  //     startDate: "2026-12-23",
+  //     host: "The whole community",
+  //     tagline: "Open to everyone · no sign-up needed",
+  //     details: "Our fixed weekly hangout: casual conversation, help with problems you're stuck on, and knowledge sharing. Drop in for five minutes or stay the whole hour.",
+  //     link: "",
+  //     skip: []
+  //   }
+  // ]
 };
